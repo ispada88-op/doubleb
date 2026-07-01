@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Double B Cafe — Links</title>
+<meta name="description" content="Double B Cafe — follow us everywhere. Quality doesn't have to be expensive." />
+<meta name="theme-color" content="#0a0a0a" />
+
+<!-- Social share preview -->
+<meta property="og:title" content="Double B Cafe" />
+<meta property="og:description" content="Quality doesn't have to be expensive." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="logo.png" />
+
+<!-- Inline BB favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0a'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='54' font-weight='700' text-anchor='middle' fill='%23F2E9D8'%3EBB%3C/text%3E%3C/svg%3E" />
+
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --cream:#F2E9D8;
+    --cream-dim:#b9b2a3;
+    --gold:#b08d3a;
+    --line:rgba(242,233,216,.14);
+    --card:rgba(255,255,255,.04);
+    --card-hover:rgba(255,255,255,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--cream);
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    background-image:radial-gradient(120% 60% at 50% -10%, rgba(242,233,216,.10), transparent 60%);
+  }
+  .wrap{
+    width:100%;
+    max-width:440px;
+    padding:46px 22px 40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ---------- Logo ---------- */
+  .logo-card{
+    background:var(--cream);
+    border-radius:22px;
+    padding:20px 24px;
+    width:100%;
+    max-width:300px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 34px rgba(0,0,0,.5);
+  }
+  .logo-card img{max-width:100%;height:auto;display:block}
+
+  .logo-fallback{text-align:center;color:#0a0a0a;font-family:Georgia,"Times New Roman",serif}
+  .logo-fallback .emblem{
+    font-size:60px;font-weight:700;letter-spacing:-7px;line-height:1;
+    -webkit-text-stroke:1.5px var(--gold);
+  }
+  .logo-fallback .wm{font-size:25px;font-weight:700;letter-spacing:3px;margin-top:8px}
+  .logo-fallback .wm-sub{font-size:12px;font-weight:600;letter-spacing:8px;margin-top:3px}
+
+  .tagline{
+    margin-top:18px;font-size:13.5px;color:var(--cream-dim);
+    text-align:center;font-style:italic;max-width:280px;line-height:1.5;
+  }
+
+  /* ---------- Links ---------- */
+  .links{width:100%;margin-top:28px;display:flex;flex-direction:column;gap:13px}
+  .link{
+    display:flex;align-items:center;gap:14px;
+    width:100%;padding:13px 16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    color:var(--cream);text-decoration:none;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .link:hover{background:var(--card-hover);transform:translateY(-2px);border-color:rgba(242,233,216,.28)}
+  .link:active{transform:translateY(0)}
+  .ic{
+    flex:0 0 42px;width:42px;height:42px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ic svg{width:22px;height:22px;display:block}
+  .label{flex:1;font-size:15.5px;font-weight:600;letter-spacing:.2px}
+  .chev{flex:0 0 auto;color:var(--cream-dim);opacity:.6}
+
+  .ic.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+  .ic.tt{background:#000;border:1px solid rgba(255,255,255,.15)}
+  .ic.sn{background:#FFFC00}
+  .ic.wa{background:#25D366}
+  .ic.mp{background:#ffffff}
+
+  footer{margin-top:32px;font-size:11.5px;color:var(--cream-dim);opacity:.7;text-align:center}
+
+  @media (max-width:360px){ .wrap{padding-top:34px} }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="logo-card">
+      <img id="logoImg" alt="Double B Cafe"
+           onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+      <div id="logoFallback" class="logo-fallback" style="display:none">
+        <div class="emblem">BB</div>
+        <div class="wm">DOUBLE B</div>
+        <div class="wm-sub">CAFE</div>
+      </div>
+    </div>
+
+    <p class="tagline" id="tagline">Quality doesn't have to be expensive</p>
+
+    <nav class="links" id="links" aria-label="Social links"></nav>
+
+    <footer>© <span id="yr"></span> Double B Cafe</footer>
+  </main>
+
+<script>
+/* =========================================================================
+   ✏️  EDIT ONLY THIS BLOCK  —  ضع روابطك هنا فقط
+   - Replace each value with your real link. Leave "" (empty) to hide a button.
+   - logoUrl: put your real logo file next to this page (default "logo.png").
+   - WhatsApp: international format, no "+" and no spaces (Saudi = 966...).
+   ========================================================================= */
+const CONFIG = {
+  tagline: "Quality doesn't have to be expensive",
+  logoUrl: "logo.png",   // your real logo file, placed beside index.html
+
+  links: {
+    instagram: "https://instagram.com/doubleb.cafe",
+    tiktok:    "https://www.tiktok.com/@doubleb.cafe",
+    snapchat:  "https://snapchat.com/add/doubleb.cafe",
+    whatsapp:  "",                                          // add e.g. https://wa.me/9665XXXXXXXX
+    maps:      "https://maps.app.goo.gl/iXeMWy5zkNu37yrD6"
+  }
+};
+/* ===================== don't edit below this line ======================== */
+
+const META = {
+  instagram:{ label:"Instagram", cls:"ig", icon:`<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.12-1.38.66-.66 1.07-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg>` },
+  tiktok:{ label:"TikTok", cls:"tt", icon:`<svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M16.6 5.82a4.27 4.27 0 0 1-1-.66v6.96a5.7 5.7 0 1 1-5.7-5.7c.12 0 .24.01.36.02v2.9a2.84 2.84 0 1 0 2 2.72V2h2.78a4.26 4.26 0 0 0 1.56 3.82Z"/><path fill="#FE2C55" d="M17.6 6.48a4.27 4.27 0 0 1-1-.66A4.26 4.26 0 0 1 15.04 2H13.5v9.45a2.84 2.84 0 1 1-2-2.72v-2.9a5.7 5.7 0 1 0 6.1 5.69V8.27a6.99 6.99 0 0 0 4.09 1.31V6.8a4.24 4.24 0 0 1-3.09-.32Z"/></svg>` },
+  snapchat:{ label:"Snapchat", cls:"sn", icon:`<svg viewBox="0 0 24 24" fill="#000"><path d="M12.02 2.4c1.66.01 3.32.78 4.25 2.36.54.92.46 2.1.4 3.2-.01.18-.02.36-.03.55.07.04.18.07.32.07.27-.01.6-.13.83-.23.13-.05.27-.08.4-.08.2 0 .39.05.53.16.18.13.28.32.28.53.01.43-.42.65-.82.8-.05.02-.11.04-.18.06-.27.09-.69.23-.79.47-.05.13-.02.3.09.51l.01.01c.04.07 1 1.84 2.73 2.12.16.03.28.17.27.33-.01.05-.01.1-.03.15-.13.3-.67.52-1.65.68-.1.02-.14.16-.19.4-.02.1-.04.2-.07.31-.04.15-.15.23-.32.23h-.03c-.12 0-.28-.03-.49-.07-.3-.06-.66-.12-1.06-.12-.24 0-.48.02-.72.06-.47.08-.86.36-1.32.68-.66.47-1.41 1-2.55 1h-.13c-1.14 0-1.88-.53-2.54-1-.46-.32-.85-.6-1.32-.68a4.3 4.3 0 0 0-.72-.06c-.42 0-.76.07-1.06.12-.2.04-.37.07-.49.07-.21 0-.3-.12-.34-.23-.03-.1-.05-.21-.07-.31-.05-.24-.09-.38-.19-.4-.98-.16-1.52-.38-1.65-.68a.6.6 0 0 1-.03-.15.32.32 0 0 1 .27-.33c1.73-.28 2.69-2.05 2.73-2.12l.01-.01c.11-.21.14-.38.09-.51-.1-.24-.52-.38-.79-.47-.07-.02-.13-.04-.18-.06-.55-.21-.86-.47-.81-.86a.65.65 0 0 1 .9-.5c.25.11.56.22.81.23.16 0 .27-.03.34-.08a8.6 8.6 0 0 1-.03-.54c-.06-1.1-.14-2.28.4-3.2A4.86 4.86 0 0 1 11.98 2.4h.04Z"/></svg>` },
+  whatsapp:{ label:"WhatsApp", cls:"wa", icon:`<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.42 9.42 0 0 1 14.64-11.7 9.36 9.36 0 0 1 2.76 6.66c0 5.2-4.23 9.42-9.42 9.42Zm8.02-17.44A11.32 11.32 0 0 0 12.04.72C5.8.72.74 5.78.74 12.02c0 1.99.52 3.94 1.51 5.66L.65 23.5l5.96-1.56a11.3 11.3 0 0 0 5.43 1.38h.01c6.23 0 11.3-5.06 11.3-11.3 0-3.02-1.18-5.86-3.31-7.96Z"/></svg>` },
+  maps:{ label:"Location", cls:"mp", icon:`<svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Z"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>` }
+};
+
+const ORDER = ["instagram","tiktok","snapchat","whatsapp","maps"];
+const CHEV = `<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`;
+
+(function render(){
+  document.getElementById("tagline").textContent = CONFIG.tagline;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.getElementById("logoImg").src = CONFIG.logoUrl || "logo.png";
+
+  const box = document.getElementById("links");
+  ORDER.forEach(key=>{
+    const url = CONFIG.links[key];
+    if(!url) return;                 // hidden if empty
+    const m = META[key];
+    const a = document.createElement("a");
+    a.className = "link";
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", m.label);
+    a.innerHTML = `<span class="ic ${m.cls}">${m.icon}</span><span class="label">${m.label}</span>` + CHEV;
+    box.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
